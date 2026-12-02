@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6656d9">
+  <title>Nexa — Connect the World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nexa home"><span class="brand-mark">N</span><span>Nexa</span></a>
+    <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search people and posts..." aria-label="Search"></div>
+    <div class="top-actions">
+      <select id="languageSelect" aria-label="Language">
+        <option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option>
+      </select>
+      <button class="icon-button" id="notificationsButton" aria-label="Notifications">♧<i class="notification-dot"></i></button>
+      <div class="avatar small-avatar">N</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="profile-mini"><div class="avatar">N</div><div><strong>Nexa Member</strong><small>@nexa_member</small></div></div>
+      <nav>
+        <a class="nav-link active" href="#home"><span>⌂</span><b data-i18n="home">Home</b></a>
+        <a class="nav-link" href="#explore"><span>⌕</span><b data-i18n="explore">Explore</b></a>
+        <a class="nav-link" href="#messages"><span>✉</span><b data-i18n="messages">Messages</b></a>
+        <a class="nav-link" href="#notifications"><span>♧</span><b data-i18n="notifications">Notifications</b></a>
+        <a class="nav-link" href="#profile"><span>◉</span><b data-i18n="profile">Profile</b></a>
+      </nav>
+      <button class="primary-button wide" id="sidebarPost" data-i18n="createPost">＋ Create post</button>
+      <div class="sidebar-note"><strong>Nexa</strong><p data-i18n="tagline">Connect the World.</p><small>Version 0.1 · Design preview</small></div>
+    </aside>
+
+    <section class="feed" id="home">
+      <div class="welcome-row"><div><p class="eyebrow" data-i18n="community">YOUR GLOBAL COMMUNITY</p><h1 data-i18n="feedTitle">Discover what’s happening</h1></div><span class="online-pill"><i></i><span data-i18n="live">Community feed</span></span></div>
+
+      <section class="composer card">
+        <div class="composer-top"><div class="avatar">N</div><button class="composer-input" id="openComposer" data-i18n="whatsOn">What would you like to share?</button></div>
+        <div class="composer-bottom"><button class="tool-button" id="addPhoto">▧ <span data-i18n="photo">Photo</span></button><button class="tool-button" id="addVideo">▷ <span data-i18n="video">Video</span></button><button class="primary-button" id="publishButton" data-i18n="post">Post</button></div>
+        <textarea id="postText" class="post-textarea" placeholder="Write something to the world..." rows="2"></textarea>
+        <input id="mediaInput" type="file" accept="image/*,video/*" hidden>
+        <p id="mediaName" class="media-name"></p>
+      </section>
+
+      <div class="feed-filter"><strong data-i18n="latest">Latest posts</strong><button id="sortButton">⌄ <span data-i18n="forYou">For you</span></button></div>
+      <div id="postsContainer" class="posts"></div>
+    </section>
+
+    <aside class="rightbar">
+      <section class="card trends"><div class="section-heading"><h2 data-i18n="trending">Trending topics</h2><span>•••</span></div>
+        <div class="trend"><small>Technology · Global</small><strong>#FutureTech</strong><small>12.4K posts</small></div>
+        <div class="trend"><small>Community · Today</small><strong>#GoodPeople</strong><small>8,230 posts</small></div>
+        <div class="trend"><small>Learning · Global</small><strong>#LearnTogether</strong><small>5,910 posts</small></div>
+      </section>
+      <section class="card suggestions"><div class="section-heading"><h2 data-i18n="people">People to follow</h2><a href="#explore" data-i18n="seeAll">See all</a></div>
+        <div class="person"><div class="avatar peach">A</div><div class="person-info"><strong>Amira Khan</strong><small>@amira_world</small></div><button class="follow-button">＋ <span data-i18n="follow">Follow</span></button></div>
+        <div class="person"><div class="avatar blue">R</div><div class="person-info"><strong>Ryan Lee</strong><small>@ryancreates</small></div><button class="follow-button">＋ <span data-i18n="follow">Follow</span></button></div>
+        <div class="person"><div class="avatar green">S</div><div class="person-info"><strong>Sara Noor</strong><small>@sara.noor</small></div><button class="follow-button">＋ <span data-i18n="follow">Follow</span></button></div>
+      </section>
+      <p class="footer-links">About · Help · Privacy · Terms<br>© 2026 Nexa Social</p>
+    </aside>
+  </main>
+
+  <nav class="mobile-nav">
+    <a href="#home">⌂<small data-i18n="home">Home</small></a><a href="#explore">⌕<small data-i18n="explore">Explore</small></a><a href="#messages">✉<small data-i18n="messages">Messages</small></a><a href="#profile">◉<small data-i18n="profile">Profile</small></a>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
